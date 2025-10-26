@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Claculator</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        body {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient( to left ,rgb(255, 206, 228),rgb(192, 190, 253));
+        }
+        h1 {
+            text-align: center;
+            background-color: blueviolet;
+            color: white;
+            padding: 10px;
+        }
+        table {
+            font-size: 1.2em;
+            border-collapse: collapse;
+            width: 80%;
+            height: 45vh;
+            margin-top: 5%;
+            margin-left: 10%;
+            background-color: white;
+        }
+        #message-box {
+            width: 80%;
+            margin: 1% 10% ;
+            height: 10vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+        }
+        table,tr,td,th{
+            /* border: 3px solid black; */
+            text-align: center;
+        }
+        tr:nth-child(odd) {
+            background-color: white;
+        }
+        tr:nth-child(even) {
+            background-color: rgb(225, 225, 225);
+        }
+        #tr {
+            background-color: black;
+            color: aliceblue;
+        }
+        .name {
+        text-align: center;
+            background-color: blueviolet;
+            color: white;
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <h1>GRADE CALCULATOR</h1>
+    <table id="table">
+        <!-- <tr>
+            <th colspan="2" class="name">Name</th>
+            <th colspan="2" class="name">HASEEB JAN</th>
+        </tr>
+        <tr id="tr">
+            <th>Subjects</th>
+            <th>Total Marks</th>
+            <th>Obtained Marks</th>
+        </tr>
+        <tr>
+            <td>English</td>
+            <td>100</td>
+            <td>90</td>
+        </tr>
+        <tr>
+            <td>Computer</td>
+            <td>100</td>
+            <td>60</td>
+        </tr>
+        <tr>
+            <td>Islamiat</td>
+            <td>100</td>
+            <td>60</td>
+        </tr>
+        <tr>
+            <td>Maths</td>
+            <td>100</td>
+            <td>70</td>
+        </tr>
+        <tr>
+             <td>Urdu</td>
+            <td>100</td>
+            <td>90</td>
+        </tr> -->
+    </table>
+    <div id="message-box">
+        <!-- <p>Congratulation You are pass. Your percentage is 90 and your Grade is A</p> -->
+    </div>
+
+    <script>
+        // user name
+        let username = prompt("Enter Your Name...") || "Aptech Student"
+
+        //subjects number
+        let eng = parseFloat(prompt("Enter English Marks...")) || 50
+        let com  = parseFloat(prompt("Enter Computer Marks...")) || 50
+        let isl = parseFloat(prompt("Enter Islamiat Marks...")) || 50
+        let maths = parseFloat(prompt("Enter Maths Marks...")) || 50
+        let urdu = parseFloat(prompt("Enter Urdu Marks...")) || 50
+                //all subject number add
+        let ObtainedMarks = eng + com + isl + maths + urdu;
+        console.log('obtained :' + ObtainedMarks)
+        let totalMarks = 500;
+        let percentage = parseFloat(ObtainedMarks/totalMarks*100)
+        console.log(percentage)
+
+        let Grade = '';
+        if(percentage >= 80) {
+            Grade = 'A+'
+        }else if(percentage >= 70){
+            Grade = 'A'
+        }else if(percentage >= 60){
+            Grade = 'B'
+        }else if(percentage >= 50){
+            Grade = 'C'
+        }else if(percentage >= 40){
+            Grade = 'D'
+        }else {
+            Grade = 'Fail'
+        }
+
+        
+        
+        let table = document.getElementById('table');
+
+        table.innerHTML = `
+        <tr>
+            <th colspan="2" class="name">Name</th>
+            <th colspan="2" class="name">${username}</th>
+        </tr>
+        <tr id="tr">
+            <th>Subjects</th>
+            <th>Total Marks</th>
+            <th>Obtained Marks</th>
+        </tr>
+        <tr>
+            <td>English</td>
+            <td>${totalMarks}</td>
+            <td>${eng }</td>
+        </tr>
+        <tr>
+            <td>Computer</td>
+            <td>${totalMarks}</td>
+            <td>${com }</td>
+        </tr>
+        <tr>
+            <td>Islamiat</td>
+            <td>${totalMarks}</td>
+            <td>${isl }</td>
+        </tr>
+        <tr>
+            <td>Maths</td>
+            <td>${totalMarks}</td>
+            <td>${maths }</td>
+        </tr>
+        <tr>
+             <td>Urdu</td>
+            <td>${totalMarks}</td>
+            <td>${urdu }</td>
+        </tr>
+        `
+        let mesDiv = document.getElementById('message-box')
+
+        if (Grade == 'Fail') {
+            let message = `You are Fail your percentage is ${percentage} keep Focus on Learning`
+            mesDiv.innerHTML = `<p>${message}</p>`
+            mesDiv.style.color = 'red'
+        }else {
+        mesDiv.innerHTML = `<p>Congratulation You are pass. Your percentage is ${percentage} and your Grade is ${Grade}</p>`
+        mesDiv.style.color = 'green'
+    }
+
+        </script>
+</body>
+</html>
